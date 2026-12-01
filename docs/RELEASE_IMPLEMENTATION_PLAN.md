@@ -1098,3 +1098,16 @@ promotes verified ZIP bytes to the existing production branch used by DFG.
 Owner confirmed patch version 2.2.10 and explicitly authorized the manual merge
 override after passing checks. This is a one-time merge authorization; repository
 protection settings remain unchanged.
+
+## FlexLine 2.3.0 preparation — 2026-12-01
+
+The theme header and readme declare WordPress 7.2 under `Tested up to`.
+The theme header, Composer metadata, npm package, and both npm lockfile
+version entries declare 2.3.0.
+
+The runtime packaging tool's configuration check read version 2.3.0.
+`git diff --check` passed. PHPUnit passed 49 tests with 182 assertions,
+and `npm run test:js -- --watch=false` passed 66 tests under Node 24.19.0.
+
+Final WordPress 7.2 acceptance and tagged package verification remain
+release steps.
