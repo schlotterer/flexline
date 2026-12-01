@@ -1,7 +1,7 @@
 === FlexLine ===
 Contributors: joelschlotterer
 Requires at least: 6.5
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 2.2.0
 License: GPLv3 or later
