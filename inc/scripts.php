@@ -139,6 +139,9 @@ function flexline_admin_enqueue_canvas_runtime_assets() {
 		true
 	);
 	wp_set_script_translations( 'flexline-slider-admin', 'flexline', get_template_directory() . '/languages' );
+
+	// A map can be inserted after the editor canvas has already loaded.
+	flexline_enqueue_fragment_loader( true );
 }
 
 add_action( 'enqueue_block_assets', __NAMESPACE__ . '\flexline_admin_enqueue_canvas_runtime_assets' );
