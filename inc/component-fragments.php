@@ -76,8 +76,8 @@ function flexline_fragment_asset_metadata( $metadata, $html ) {
 add_filter( 'web4sl_fragment_assets', __NAMESPACE__ . '\flexline_fragment_asset_metadata', 10, 2 );
 
 /** Predeclare dependencies and translations that cannot safely be reconstructed in JSON. */
-function flexline_enqueue_fragment_loader() {
-	if ( ! apply_filters( 'flexline_fragment_assets_enabled', ! empty( $GLOBALS['flexline_fragment_host'] ) ) ) {
+function flexline_enqueue_fragment_loader( $editor_canvas = false ) {
+	if ( ! apply_filters( 'flexline_fragment_assets_enabled', $editor_canvas || ! empty( $GLOBALS['flexline_fragment_host'] ) ) ) {
 		return;
 	}
 	$handle = 'flexline-component-loader';

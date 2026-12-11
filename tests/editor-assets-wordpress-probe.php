@@ -16,8 +16,9 @@ foreach(['app.css','editor.css','modal.css'] as $file){
 }
 set_current_screen('site-editor');get_current_screen()->is_block_editor(true);
 wp_styles();wp_scripts();
+FlexLine\flexline_register_component_assets();
 $assets=_wp_get_iframed_editor_assets();
-foreach(['flexline-scroll-admin-js','flexline-slider-admin-js','flexline-editor-css'] as $id){
+foreach(['flexline-scroll-admin-js','flexline-slider-admin-js','flexline-editor-css','window.FlexlineComponentAssets =','flexline-component-loader-js','flexline-load-early-js'] as $id){
  if(!str_contains($assets['scripts'].$assets['styles'],$id))throw new RuntimeException('Missing iframe asset '.$id);
 }
 file_put_contents($output.'/iframe-assets.html',$assets['styles'].$assets['scripts']);

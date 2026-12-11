@@ -193,13 +193,8 @@ export function createComponentLoader(win, config) {
 			}
 		}
 	});
-	const boot = () =>
-		observer.observe(doc.body, { childList: true, subtree: true });
-	if (doc.body) {
-		boot();
-	} else {
-		doc.addEventListener('DOMContentLoaded', boot, { once: true });
-	}
+	// Editor canvases can initialize before their body exists.
+	observer.observe(doc, { childList: true, subtree: true });
 	return { ensure, init, teardown };
 }
 
