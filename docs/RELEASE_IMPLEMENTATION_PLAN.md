@@ -1,5 +1,18 @@
 # flexline release implementation plan
 
+## FlexLine 2.3.1 editor fragment loader
+
+The block editor canvas receives the component loader and its asset catalog.
+The observer attaches to the document so startup can precede body creation.
+On mylifesite2026.test the Directory Locations Archive editor rendered twelve
+community cards. The WordPress iframe asset collection probe passed.
+Node 24.19.0 build, JS/SCSS lint, PHPUnit (49 tests, 182 assertions), JS tests
+(66 tests), primary terms, directory preview, component styles, CSS equivalence,
+and the release tooling checks passed. No dependency or database migration is
+required. The prior v2.3.0 ZIP and receipt passed SHA256SUMS verification.
+Rollback reinstalls that ZIP while retaining current site data. Hosted site
+canary and installation checks are separate from package publication.
+
 ## Scope and starting point
 
 Repository: `schlotterer/flexline`. Implementation branch:
