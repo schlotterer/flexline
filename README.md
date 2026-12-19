@@ -346,12 +346,9 @@ GitHub security-update PRs use the default branch regardless of `target-branch`;
 security alerts remain open until their fixes reach that branch. See the
 [GitHub target-branch documentation](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#target-branch).
 
-Webpack is explicitly pinned to **5.104.1** for Laravel Mix 6.0.49 compatibility.
-A fresh resolution to 5.112.0 fails because Mix imports the removed internal
-`webpack/lib/SizeFormatHelpers` module. Trying 5.106.2 instead fails validation
-of the progress-plugin options passed by Mix/webpackbar. Keep the working pin
-until an upgrade or build-tool replacement passes a clean production build;
-do not patch installed dependencies to bypass these failures.
+The theme builds with webpack directly. The production and development builds
+use `webpack.config.js` and write to `assets/built/`. SCSS URLs stay relative
+to the generated stylesheets. WordPress supplies the external editor APIs at runtime.
 
 Use Node 24 for the current build verification. `npm run production` runs
 source auto-fix commands; use `npm run build` when verifying generated assets

@@ -38,6 +38,7 @@
 
 	.screen-reader-text {
 		border: 0;
+		// stylelint-disable-next-line property-no-deprecated -- Retain the legacy screen-reader clipping fallback.
 		clip: rect(1px, 1px, 1px, 1px);
 		-webkit-clip-path: inset(50%);
 		clip-path: inset(50%);
@@ -47,7 +48,7 @@
 		padding: 0;
 		position: absolute !important;
 		width: 1px;
-		word-wrap: normal !important;
+		overflow-wrap: normal !important;
 	}
 
 	.screen-reader-text:focus,
@@ -57,6 +58,7 @@
 		background-color: var(--wp--preset--color--base, #fff);
 		border-radius: 4px;
 		box-shadow: var(--wp--custom--button-shadow, 0 2px 8px rgba(0, 0, 0, 0.2));
+		// stylelint-disable-next-line property-no-deprecated -- Retain the legacy screen-reader clipping fallback.
 		clip: auto !important;
 		color: var(--wp--preset--color--contrast, #000);
 		display: block;

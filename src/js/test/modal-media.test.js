@@ -1,4 +1,3 @@
-/* eslint-env jest */
 import { createModalMediaContent, getModalMediaUrl } from '../modal-media';
 
 describe('modal URL boundary', () => {

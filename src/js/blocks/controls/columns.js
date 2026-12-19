@@ -1,4 +1,3 @@
-/* global MutationObserver */
 import { Fragment, useEffect } from '@wordpress/element';
 import {
 	InspectorControls,

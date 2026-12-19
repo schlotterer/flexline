@@ -30,8 +30,8 @@ import { getVisibilityPanel, getContentShiftControls } from '../utils';
  *
  * This component only manages classes and CSS vars on the block wrapper;
  * the runtime (src/js/slider.js) reads those vars and toggles slide state classes.
- * @param {*} BlockEdit React component supplied by the HOC pipeline
- * @param {*} props     Block props ({ clientId, attributes, setAttributes, ... })
+ * @param {import('react').ComponentType} BlockEdit React component supplied by the HOC pipeline
+ * @param {Object}                        props     Block props ({ clientId, attributes, setAttributes, ... })
  */
 const Controls = (BlockEdit, props) => {
 	const { clientId, attributes } = props;
