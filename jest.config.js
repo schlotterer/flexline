@@ -1,7 +1,5 @@
-const defaults = require('@wordpress/scripts/config/jest-unit.config');
-
 module.exports = {
-	...defaults,
+	preset: '@wordpress/jest-preset-default',
 	// @wordpress/blocks loads these ESM-only packages from its CommonJS build.
 	transformIgnorePatterns: ['node_modules/(?!uuid/|marked/)'],
 	transform: {

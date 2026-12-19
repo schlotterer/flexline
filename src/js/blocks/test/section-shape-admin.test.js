@@ -1,4 +1,3 @@
-/* eslint-env jest */
 import { execFileSync } from 'child_process';
 
 const markup = execFileSync(

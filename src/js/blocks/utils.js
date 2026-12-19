@@ -47,13 +47,13 @@ export const isContentShiftEdgeActive = (attributes = {}, edge) => {
 /**
  * Returns a JSX fragment containing ToggleControls for hiding an element on different screen sizes.
  *
- * @param {Object}   props                          - The component props.
- * @param {Object}   props.attributes               - The element attributes.
- * @param {boolean}  props.attributes.hideOnDesktop - Whether the element is hidden on desktop.
- * @param {boolean}  props.attributes.hideOnTablet  - Whether the element is hidden on tablet.
- * @param {boolean}  props.attributes.hideOnMobile  - Whether the element is hidden on mobile.
- * @param {Function} props.setAttributes            - A function to update the element attributes.
- * @return {JSX.Element} A JSX fragment containing the ToggleControls.
+ * @param {Object}                       props                          - The component props.
+ * @param {Object}                       props.attributes               - The element attributes.
+ * @param {boolean}                      props.attributes.hideOnDesktop - Whether the element is hidden on desktop.
+ * @param {boolean}                      props.attributes.hideOnTablet  - Whether the element is hidden on tablet.
+ * @param {boolean}                      props.attributes.hideOnMobile  - Whether the element is hidden on mobile.
+ * @param {(attributes: Object) => void} props.setAttributes            - A function to update the element attributes.
+ * @return {import('react').ReactElement} A JSX fragment containing the ToggleControls.
  */
 export const getVisibilityControls = (props) => {
 	return (
@@ -124,10 +124,10 @@ export const getVisibilityPanel = (
 /**
  * Returns the InspectorControls panel for Content Shift settings.
  *
- * @param {Object}   props               - The component props.
- * @param {Object}   props.attributes    - The block attributes.
- * @param {Function} props.setAttributes - Function to update block attributes.
- * @return {JSX.Element} A JSX fragment containing the Content Shift controls.
+ * @param {Object}                       props               - The component props.
+ * @param {Object}                       props.attributes    - The block attributes.
+ * @param {(attributes: Object) => void} props.setAttributes - Function to update block attributes.
+ * @return {import('react').ReactElement} A JSX fragment containing the Content Shift controls.
  */
 export const getContentShiftControls = (props) => {
 	const disableContentShiftAttributes = {

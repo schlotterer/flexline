@@ -1,4 +1,3 @@
-/* eslint-env jest */
 import '../horizontal-scroll';
 
 test('scroller controls resolve media URLs and retain fallback icons', () => {

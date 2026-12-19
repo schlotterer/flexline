@@ -13,7 +13,7 @@ export function getHttpMediaUrl(value, baseURI = document.baseURI) {
 	try {
 		const url = new URL(value, baseURI);
 		return ['http:', 'https:'].includes(url.protocol) ? url : null;
-	} catch (error) {
+	} catch {
 		return null;
 	}
 }

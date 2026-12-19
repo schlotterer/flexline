@@ -8,16 +8,33 @@ const RemoveEmptyScriptsPlugin = require('webpack-remove-empty-scripts');
 const { WebpackManifestPlugin } = require('webpack-manifest-plugin');
 
 const scripts = [
-	'blocks/block-extensions', 'modal', 'component-loader', 'horizontal-scroll',
-	'slider', 'slidein', 'headroom', 'load-early', 'template-pattern-inserter',
+	'blocks/block-extensions',
+	'modal',
+	'component-loader',
+	'horizontal-scroll',
+	'slider',
+	'slidein',
+	'headroom',
+	'load-early',
+	'template-pattern-inserter',
 	'visibility-toggle',
 ];
 const styles = [
-	'app', 'base', 'button-compat', 'app-conditional', 'component-horizontal-scroll',
-	'component-slider', 'component-tail', 'editor', 'modal',
+	'app',
+	'base',
+	'button-compat',
+	'app-conditional',
+	'component-horizontal-scroll',
+	'component-slider',
+	'component-tail',
+	'editor',
+	'modal',
 ];
 const entry = Object.fromEntries([
-	...scripts.map((name) => [`js/${path.basename(name)}`, `./src/js/${name}.js`]),
+	...scripts.map((name) => [
+		`js/${path.basename(name)}`,
+		`./src/js/${name}.js`,
+	]),
 	...styles.map((name) => [`css/${name}`, `./src/scss/${name}.scss`]),
 ]);
 
@@ -30,7 +47,11 @@ module.exports = (env, { mode }) => ({
 	},
 	devtool: false,
 	optimization: {
-		minimizer: [new TerserPlugin({ terserOptions: { compress: true, format: { comments: false } } })],
+		minimizer: [
+			new TerserPlugin({
+				terserOptions: { compress: true, format: { comments: false } },
+			}),
+		],
 	},
 	externals: {
 		react: 'React',
@@ -55,7 +76,12 @@ module.exports = (env, { mode }) => ({
 				use: {
 					loader: 'babel-loader',
 					options: {
-						presets: [['@babel/preset-env', { modules: false, forceAllTransforms: true }]],
+						presets: [
+							[
+								'@babel/preset-env',
+								{ modules: false, forceAllTransforms: true },
+							],
+						],
 					},
 				},
 			},
@@ -63,19 +89,29 @@ module.exports = (env, { mode }) => ({
 				test: /\.scss$/,
 				use: [
 					MiniCssExtractPlugin.loader,
-					{ loader: 'css-loader', options: { url: false, importLoaders: 1 } },
+					{
+						loader: 'css-loader',
+						options: { url: false, importLoaders: 1 },
+					},
 					{
 						loader: 'postcss-loader',
 						options: {
 							postcssOptions: {
 								plugins: [
 									autoprefixer({ grid: true }),
-									...(mode === 'production' ? [cssnano()] : []),
+									...(mode === 'production'
+										? [cssnano()]
+										: []),
 								],
 							},
 						},
 					},
-					{ loader: 'sass-loader', options: { sassOptions: { silenceDeprecations: ['import'] } } },
+					{
+						loader: 'sass-loader',
+						options: {
+							sassOptions: { silenceDeprecations: ['import'] },
+						},
+					},
 				],
 			},
 		],
@@ -87,8 +123,13 @@ module.exports = (env, { mode }) => ({
 		// Preserve the asset-path manifest included in previous theme ZIPs.
 		new WebpackManifestPlugin({
 			fileName: 'mix-manifest.json',
-			filter: ({ path: asset }) => !asset.endsWith('.LICENSE.txt') && !asset.match(/^\/?css\/.*\.js$/),
-			generate: (seed, files) => Object.fromEntries(files.map(({ path: asset }) => [asset, asset])),
+			filter: ({ path: asset }) =>
+				!asset.endsWith('.LICENSE.txt') &&
+				!asset.match(/^\/?css\/.*\.js$/),
+			generate: (seed, files) =>
+				Object.fromEntries(
+					files.map(({ path: asset }) => [asset, asset])
+				),
 		}),
 	],
 });
