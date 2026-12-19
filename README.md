@@ -334,6 +334,9 @@ WordPress 6.9 ships a native accordion/accordion-item/heading/panel family. Flex
 
 Dependabot checks npm and Composer every weekday and targets `dependabot-releases` for version-update PRs.
 React and React DOM are grouped so their versions advance together.
+The npm override moves the Markdown CLI used by WordPress Scripts from the
+0.49 line to 0.50 for patched TOML, YAML, and glob-matching dependencies.
+Remove it when WordPress Scripts requests a CLI with those fixes.
 Keep this branch current with `main`, then integrate dependency updates and
 verify a clean install, lint, and `npm run build` before proposing a merge back.
 GitHub security-update PRs use the default branch regardless of `target-branch`;
