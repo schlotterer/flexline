@@ -1,5 +1,27 @@
 # flexline release implementation plan
 
+## FlexLine 2.3.3 stylesheet build update — 2026-12-19
+
+This patch packages the PostCSS loader and cssnano updates from #634. The
+combined mylifesite2026 smoke test covered desktop and mobile section overlap,
+slider navigation and the authenticated editor inspector against the 2.3.2
+baseline. Webpack remains at 5.113.0. There is no database migration or
+required companion plugin update.
+
+On release preparation commit `13194b1f`, `nvm use` selected Node 26.15.1.
+With PHP 8.2 and Composer 2.10.3, `package_release.py build --execute` passed
+the lint and contract checks, 49 PHP tests, 67 JavaScript tests, and the
+1,336-declaration comparison on the production stylesheets. All 48 release
+tooling tests passed. The package verifier and `shasum -a 256 -c SHA256SUMS`
+passed for the candidate and the retained published v2.3.2 package. The local
+candidate ZIP SHA-256 is `85c73078b95135e0071ae21c9c7d63158571b343e0e5e358ac77ba4c9666353b`.
+
+A clean theme-directory installation of published v2.3.2, upgrade to v2.3.3,
+and rollback to v2.3.2 each matched all 347 files in its receipt. Site data
+outside the theme directory was preserved. For rollback, replace the theme
+directory with the published v2.3.2 ZIP. Before a broader rollout, capture a
+per-site recovery point and check the active child theme, editor and Canary Health.
+
 ## FlexLine 2.3.2 security and dependency release
 
 The final candidate includes the React and PHPUnit compatibility changes in
