@@ -1,7 +1,7 @@
 name: Versioned runtime package
 on:
   pull_request:
-    branches: [main, release-2.2.2]
+    branches: [main, release-2.2.2, dependabot-releases]
   push:
     branches: [main, release-2.2.2]
     tags: ['v*']
@@ -27,7 +27,8 @@ jobs:
           coverage: none
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '24.19.0'
+          node-version-file: '.nvmrc'
+          check-latest: true
       - name: Test local release tooling and workflow guards
         run: python3 -B -m unittest discover -s .github/actions/runtime-package/scripts -p 'test_*.py' -v
       - name: Build and verify runtime ZIP
