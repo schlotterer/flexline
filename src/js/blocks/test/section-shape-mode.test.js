@@ -1,4 +1,13 @@
 import {
+	afterAll,
+	afterEach,
+	beforeAll,
+	beforeEach,
+	expect,
+	test,
+	vi,
+} from 'vitest';
+import {
 	createBlock,
 	parse,
 	registerBlockType,
@@ -9,8 +18,8 @@ import { customSectionFrameAttributes } from '../attributes';
 import { getSectionFramePreviewProps } from '../section-shapes';
 
 // Only the inspector UI is stubbed; block serialization and preview logic are real.
-jest.mock('@wordpress/block-editor', () => ({ InspectorControls: () => null }));
-jest.mock('@wordpress/components', () => ({}));
+vi.mock('@wordpress/block-editor', () => ({ InspectorControls: () => null }));
+vi.mock('@wordpress/components', () => ({}));
 
 const blockName = 'flexline/test-section-shape';
 const selections = {

@@ -11,8 +11,4 @@ module.exports = [
 			'import/resolver': { node: { extensions: ['.js', '.jsx'] } },
 		},
 	},
-	{
-		files: ['**/test/**/*.js'],
-		languageOptions: { globals: globals.jest },
-	},
 ];

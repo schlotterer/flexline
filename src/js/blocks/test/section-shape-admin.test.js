@@ -1,3 +1,4 @@
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { execFileSync } from 'child_process';
 
 const markup = execFileSync(
@@ -14,10 +15,11 @@ const changeType = (row, type) => {
 	field(row, 'type').dispatchEvent(new Event('change', { bubbles: true }));
 };
 
-beforeEach(() => {
+beforeEach(async () => {
 	document.body.innerHTML = markup;
 	// Run the unbundled admin entry point against the actual PHP-rendered form.
-	jest.isolateModules(() => require('../../../../assets/js/theme-options'));
+	vi.resetModules();
+	await import('../../../../assets/js/theme-options.js');
 });
 afterEach(() => {
 	document.body.innerHTML = '';
@@ -50,9 +52,9 @@ test('media selection uses WordPress attachment JSON and updates submitted field
 		state: () => ({
 			get: () => ({ first: () => ({ toJSON: () => attachment }) }),
 		}),
-		open: jest.fn(),
+		open: vi.fn(),
 	};
-	window.wp = { media: jest.fn(() => frame) };
+	window.wp = { media: vi.fn(() => frame) };
 	row.querySelector('[data-frame-choose-svg]').click();
 	select();
 	expect(field(row, 'attachment_id').value).toBe('42');

@@ -14,7 +14,7 @@
     "lint-staged": "lint-staged",
     "lint-php": "vendor/bin/phpcs --extensions=php",
     "test:primary-terms": "php tests/primary-terms-resolver-contract.php",
-    "test:js": "wp-scripts test-unit-jest --runInBand",
+    "test:js": "wp-scripts test-unit-js",
     "fix-php": "vendor/bin/phpcbf --extensions=php",
     "lint-js": "wp-scripts lint-js src/js",
     "lint-js:fix": "wp-scripts lint-js src/js --fix",
@@ -41,14 +41,12 @@
     "@wordpress/eslint-plugin": "^29.0.0",
     "@wordpress/hooks": "^5.3.0",
     "@wordpress/i18n": "^7.4.1",
-    "@wordpress/jest-preset-default": "^14.2.0",
     "@wordpress/private-apis": "^3.4.1",
-    "@wordpress/scripts": "^36.1.0",
-    "@wordpress/stylelint-config": "^27.3.0",
+    "@wordpress/scripts": "^38.0.1",
+    "@wordpress/stylelint-config": "^28.0.1",
     "autoprefixer": "^10.4.23",
-    "babel-jest": "^30.5.0",
     "babel-loader": "^10.1.1",
-    "copy-webpack-plugin": "^10.2.4",
+    "copy-webpack-plugin": "^14.0.0",
     "css-loader": "^6.11.0",
     "cssnano": "^5.1.15",
     "eslint": "^9.39.0",
@@ -57,8 +55,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
     "globals": "^16.0.0",
-    "jest": "^30.5.0",
-    "jest-environment-jsdom": "^30.5.0",
+    "jsdom": "^31.3.0",
     "lint-staged": "^16.2.6",
     "mini-css-extract-plugin": "^2.10.2",
     "postcss": "^8.5.31",
@@ -68,9 +65,11 @@
     "react-dom": "18.3.1",
     "sass": "^1.109.0",
     "sass-loader": "^16.0.6",
-    "stylelint": "^17.14.1",
-    "stylelint-scss": "^7.2.0",
+    "stylelint": "^18.2.0",
+    "stylelint-scss": "^7.5.0",
     "terser-webpack-plugin": "^5.6.1",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
     "webpack": "5.113.0",
     "webpack-cli": "^5.1.4",
     "webpack-manifest-plugin": "^5.0.1",
@@ -90,10 +89,5 @@
     "last 2 ChromeAndroid versions",
     "not dead",
     "not op_mini all"
-  ],
-  "overrides": {
-    "sockjs": {
-      "websocket-driver": "^0.8.3"
-    }
-  }
+  ]
 }
