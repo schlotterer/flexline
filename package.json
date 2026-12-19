@@ -89,5 +89,10 @@
     "last 2 ChromeAndroid versions",
     "not dead",
     "not op_mini all"
-  ]
+  ],
+  "overrides": {
+    "@wordpress/scripts": {
+      "markdownlint-cli@^0.49.1": "^0.50.1"
+    }
+  }
 }
