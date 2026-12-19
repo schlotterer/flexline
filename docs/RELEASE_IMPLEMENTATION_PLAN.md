@@ -1,5 +1,21 @@
 # flexline release implementation plan
 
+## FlexLine 2.3.2 security and dependency release
+
+The final candidate includes the React and PHPUnit compatibility changes in
+#626–#628 and the four development dependency fixes in #631. The release keeps
+webpack at 5.113.0, WordPress Scripts at 38.0.1 and PHP support at 8.2+.
+The editor creates JSX elements through WordPress. Local homepage, slider,
+section overlap and block inspector checks passed on mylifesite2026.
+
+The [four-fix CI package](https://github.com/schlotterer/flexline/actions/runs/50515834137)
+passed the package verifier and SHA256SUMS. A clean directory replacement
+from published v2.3.1 to the CI candidate and back matched all 345, 347 and
+345 installed files against their receipts. Data outside the theme directory
+was preserved. The prior release ZIP is retained for recovery. Upgrading
+requires no database migration. Hosted site health, visual checks and
+per-site recovery points remain rollout steps.
+
 ## FlexLine 2.3.2 preparation — 2026-12-19
 
 Patch candidate based on `1f0adc15` (PRs #608 and #613). The runtime changes

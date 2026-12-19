@@ -52,7 +52,8 @@ WordPress 6.9 introduces the core Accordion, Accordion Item, Accordion Heading, 
 
 - Bundle SVG sanitizer 1.1.1 for new SVG uploads.
 - Validate custom horizontal scroller icon URLs and use the built-in icon when validation fails.
-- Build the block editor extensions with the production JSX runtime.
+- Render editor extensions with the React runtime supplied by WordPress.
+- Refresh build and test dependencies and address four alerts in the Markdown lint tools.
 
 = 2.1.0 - 2025-09-20 =
 

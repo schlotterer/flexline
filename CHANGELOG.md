@@ -38,13 +38,14 @@
   noise in the Laravel Mix build until the broader SCSS module migration is
   scheduled.
 
-## 2.3.2
+## 2.3.2 — 2026-12-19
 
 - Upgrade the bundled SVG upload sanitizer from 0.22.0 to 1.1.1. Existing Media Library files remain as stored.
 - Validate previous, next, and pause icon URLs for horizontal scrollers. Relative and HTTP(S) media URLs are supported. Invalid values use the built-in icon.
-- Replace Laravel Mix with direct webpack builds. Compile the editor extensions with the JSX runtime that matches the build mode.
+- Replace Laravel Mix with direct webpack builds. Use the React runtime supplied by WordPress to render editor extensions. Development and production bundles were tested with React 18 and 19.
 - Upgrade WordPress Scripts to 38.0.1 and copy-webpack-plugin to 14.0.0 with webpack pinned at 5.113.0. Local builds and CI resolve Node LTS through `.nvmrc`.
-- Move the JavaScript suite from Jest to Vitest. Dependency PRs receive the full runtime package checks, and Dependabot checks npm and Composer every weekday.
+- Update React and React DOM together to 19.3.1, move JavaScript tests from Jest to Vitest, and run PHPUnit 11 on PHP 8.2. Dependency PRs receive the full runtime package checks, and Dependabot checks npm and Composer every weekday.
+- Update the WordPress Scripts Markdown CLI to clear the four affected development dependency ranges for smol-toml, js-yaml and minimatch.
 
 ## 2.2.9
 
