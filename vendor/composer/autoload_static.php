@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit2470b46dd08599c38f3ba68c6b4e1190
+class ComposerStaticInitc930ce0f2a5096f701d24c54fe1b34b8
 {
     public static $prefixLengthsPsr4 = array (
         'e' =>
@@ -26,6 +26,7 @@ class ComposerStaticInit2470b46dd08599c38f3ba68c6b4e1190
         'enshrined\\svgSanitize\\ElementReference\\Subject' => __DIR__ . '/..' . '/enshrined/svg-sanitize/src/ElementReference/Subject.php',
         'enshrined\\svgSanitize\\ElementReference\\Usage' => __DIR__ . '/..' . '/enshrined/svg-sanitize/src/ElementReference/Usage.php',
         'enshrined\\svgSanitize\\Exceptions\\NestingException' => __DIR__ . '/..' . '/enshrined/svg-sanitize/src/Exceptions/NestingException.php',
+        'enshrined\\svgSanitize\\Exceptions\\RegexException' => __DIR__ . '/..' . '/enshrined/svg-sanitize/src/Exceptions/RegexException.php',
         'enshrined\\svgSanitize\\Helper' => __DIR__ . '/..' . '/enshrined/svg-sanitize/src/Helper.php',
         'enshrined\\svgSanitize\\Sanitizer' => __DIR__ . '/..' . '/enshrined/svg-sanitize/src/Sanitizer.php',
         'enshrined\\svgSanitize\\data\\AllowedAttributes' => __DIR__ . '/..' . '/enshrined/svg-sanitize/src/data/AllowedAttributes.php',
@@ -38,9 +39,9 @@ class ComposerStaticInit2470b46dd08599c38f3ba68c6b4e1190
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit2470b46dd08599c38f3ba68c6b4e1190::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit2470b46dd08599c38f3ba68c6b4e1190::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit2470b46dd08599c38f3ba68c6b4e1190::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitc930ce0f2a5096f701d24c54fe1b34b8::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitc930ce0f2a5096f701d24c54fe1b34b8::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitc930ce0f2a5096f701d24c54fe1b34b8::$classMap;
 
         }, null, ClassLoader::class);
     }
