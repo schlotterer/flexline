@@ -28,7 +28,7 @@
   "license": "GPL-3.0-or-later",
   "devDependencies": {
     "@babel/core": "^7.28.5",
-    "@babel/preset-react": "^7.28.5",
+    "@babel/preset-react": "^8.1.5",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@wordpress/block-editor": "^20.3.1",
     "@wordpress/blocks": "^17.4.1",
