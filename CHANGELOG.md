@@ -38,6 +38,14 @@
   noise in the Laravel Mix build until the broader SCSS module migration is
   scheduled.
 
+## 2.3.2
+
+- Upgrade the bundled SVG upload sanitizer from 0.22.0 to 1.1.1. Existing Media Library files remain as stored.
+- Validate previous, next, and pause icon URLs for horizontal scrollers. Relative and HTTP(S) media URLs are supported. Invalid values use the built-in icon.
+- Replace Laravel Mix with direct webpack builds. Compile the editor extensions with the JSX runtime that matches the build mode.
+- Upgrade WordPress Scripts to 38.0.1 and copy-webpack-plugin to 14.0.0 with webpack pinned at 5.113.0. Local builds and CI resolve Node LTS through `.nvmrc`.
+- Move the JavaScript suite from Jest to Vitest. Dependency PRs receive the full runtime package checks, and Dependabot checks npm and Composer every weekday.
+
 ## 2.2.9
 
 - Restore the Plain Text button underline on hover and keyboard focus while

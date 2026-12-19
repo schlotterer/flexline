@@ -39,7 +39,7 @@ We actively welcome your pull requests. If you've improved or added something va
 
 4. **Make Your Changes**
    - Make the necessary changes in your branch. Please adhere to the coding conventions and documentation standards already in place.
-   - Run a production build - built assets included in changes.
+   - Use `nvm install` and `nvm use`, install the locked dependencies with `npm ci` and `composer install`, then run `npm run test:js`, `composer test`, and `npm run build`. Include changed compiled assets with their source.
 
 5. **Commit Your Changes**
    - Commit your changes with clear commit messages describing what the changes entail and why they are necessary.

@@ -1,5 +1,38 @@
 # flexline release implementation plan
 
+## FlexLine 2.3.2 preparation — 2026-12-19
+
+Patch candidate based on `1f0adc15` (PRs #608 and #613). The runtime changes
+upgrade the bundled SVG upload sanitizer to 1.1.1 and validate horizontal
+scroller icon URLs. The webpack build uses WordPress's external editor runtime.
+Node LTS, npm, and Vitest are needed on the build machine. Sites install the
+runtime ZIP, including its production Composer dependencies. The theme header
+continues to require WordPress 6.5+ and PHP 8.2+. No database migration or
+companion plugin upgrade is required for this patch.
+
+The [integration package checks](https://github.com/schlotterer/flexline/actions/runs/50507959859)
+and [CodeQL checks](https://github.com/schlotterer/flexline/actions/runs/50507958104)
+passed before the merge. On mylifesite2026, the homepage slider advanced,
+the section overlap matched the baseline, and the homepage block editor loaded.
+The JavaScript suite covers the same 67 cases under Vitest. After the merge,
+GitHub listed seven development-only npm alerts: 289, 303, 319, 323, 326, 327,
+and 328. See the [live alert list](https://github.com/schlotterer/flexline/security/dependabot).
+
+The retained v2.3.1 recovery ZIP and receipt passed `shasum -a 256 -c SHA256SUMS`
+and the repository package verifier. Its ZIP SHA-256 matches the published
+asset: `bd893241f66c38da0bcb6e87dbae893434801129b82bb92cff82914288f9a40a`.
+On preparation commit `9a37c465`, all 48 release-tool tests passed. The
+production build on Node 26.15.1 passed the package verifier and checksum checks.
+In a temporary installation, the published 2.3.1 ZIP, the 2.3.2 candidate, and
+the restored 2.3.1 ZIP matched every file in their respective receipts (345,
+348, and 345 files). The candidate bundled only the SVG sanitizer as a Composer
+dependency. Site data outside the temporary theme directory stayed intact.
+
+To roll back, replace the theme directory with the verified v2.3.1 package and
+preserve site data. This restores the older SVG sanitizer and scroller handling.
+Per-site recovery points and hosted Canary Health, editor, and visual checks
+remain rollout gates. Tag and verify the published artifacts after merge to main.
+
 ## FlexLine 2.3.1 editor fragment loader
 
 The block editor canvas receives the component loader and its asset catalog.
