@@ -38,6 +38,50 @@
   noise in the Laravel Mix build until the broader SCSS module migration is
   scheduled.
 
+## 2.2.9
+
+- Restore the Plain Text button underline on hover and keyboard focus while
+  preserving its arrow.
+- Move Plain Text button padding defaults into theme.json so child themes,
+  Site Editor styles, and individual button spacing can override them.
+
+## 2.2.8
+
+- Keep poster galleries ready for the first click when WP Rocket delays scripts.
+- Preserve the scroll position when the legacy lightbox opens and closes, and
+  wait for it to close before refreshing its gallery links.
+- Keep WordPress lightbox scroll resets immediate while the overlay is open or
+  closing.
+
+## 2.2.7
+
+- Add the missing poster-gallery class to the Text and Poster Gallery pattern.
+  It now displays one poster and opens the full gallery in the lightbox.
+
+## 2.2.6
+
+- Fix malformed Gallery block markup in the Poster Gallery Card pattern so
+  Section Gallery and other patterns that include it render their cards correctly.
+
+## 2.2.5
+
+- Split the frontend stylesheet so native block templates can request slider and
+  horizontal-scroll CSS only where those components render.
+- Enable the split by default in Local and development. Hosted environments can
+  opt in and retain the full stylesheet as a fallback.
+
+## 2.2.4
+
+- Preload the first eligible Image or Cover in the main content with FlexLine's
+  Enable Lazy Load setting turned off.
+- Prevent WP Rocket and Image Prioritizer from adding another hint for the same
+  selected image.
+
+## 2.2.3
+
+- Preload the opening eager Cover image with its rendered responsive sources.
+  Keep one matching hero preload when WP Rocket generates the same hint.
+
 ## April 2026
 
 ### WordPress 7.0 Readiness
