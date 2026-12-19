@@ -1,7 +1,7 @@
 ## Building from Source
 
 If you intend to clone the repository for custom development or contributions, please:
-- [Review the Contribution Guidelines](CONTRIBUTION_GUIDELINES.md)
+- [Review the Contribution Guidelines](CONTRIBUTE.md)
 - [Review the Coding Standards](docs/coding-standards.md)
 - [Review the Code of Conduct](CODE_OF_CONDUCT.md)
 
@@ -31,7 +31,7 @@ Then you can follow these instructions:
 
 3. **Install Node.js Dependencies**:
    ```bash
-   npm install
+   npm ci
    ```
 
 4. **Install PHP Dependencies**:
@@ -55,22 +55,15 @@ Then you can follow these instructions:
 7. **Production Build**:
    - Minifies assets for production use.
    ```bash
-   npm run prod
+   npm run build
    ```
 
-### Linting and Pre-commit Hooks
+### Tests and linting
 
-To maintain code quality and ensure consistency across contributions, our project utilizes linting tools for PHP, JavaScript, and SCSS, and enforces these standards through pre-commit hooks managed by Husky.
-
-#### Pre-commit Hooks
-
-Pre-commit hooks are set up to run automatically on every commit to ensure that changes adhere to our coding standards. When you attempt to commit changes, the following linting processes are triggered:
-
-- **PHP files** are automatically fixed and checked with PHP_CodeSniffer.
-- **JavaScript files** are linted and automatically fixed with ESLint.
-- **SCSS files** are linted and automatically fixed with Stylelint.
-
-If there are any linting errors that cannot be automatically fixed, the commit will be aborted, and you will need to manually resolve these issues.
+Run `npm run test:js` for the Vitest suites and the compiled editor render check.
+Run `composer test` for PHPUnit. The package workflow runs these checks, lints
+JavaScript and SCSS, and builds the runtime ZIP. Its npm dependencies are
+development tools. The ZIP includes the compiled assets and the PHP SVG sanitizer.
 
 #### Manually Running Linters
 
@@ -339,7 +332,7 @@ WordPress 6.9 ships a native accordion/accordion-item/heading/panel family. Flex
 
 ## Dependency branch maintenance
 
-Weekly npm and Composer version-update PRs target `dependabot-releases`.
+Dependabot checks npm and Composer every weekday and targets `dependabot-releases` for version-update PRs.
 Keep this branch current with `main`, then integrate dependency updates and
 verify a clean install, lint, and `npm run build` before proposing a merge back.
 GitHub security-update PRs use the default branch regardless of `target-branch`;
@@ -350,7 +343,7 @@ The theme builds with webpack directly. The production and development builds
 use `webpack.config.js` and write to `assets/built/`. SCSS URLs stay relative
 to the generated stylesheets. WordPress supplies the external editor APIs at runtime.
 
-Use Node 24 for the current build verification. `npm run production` runs
+Use `nvm install` and `nvm use` to select the LTS release specified in `.nvmrc`. `npm run production` runs
 source auto-fix commands; use `npm run build` when verifying generated assets
 without unrelated source rewrites. Dependency/build checks do not replace
 Canary visual, editor, health, and supported recovery checks before release.

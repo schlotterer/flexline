@@ -2,8 +2,8 @@
 Contributors: joelschlotterer
 Requires at least: 6.5
 Tested up to: 7.2
-Requires PHP: 8.1
-Stable tag: 2.2.0
+Requires PHP: 8.2
+Stable tag: 2.3.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -47,6 +47,12 @@ WordPress 6.9 introduces the core Accordion, Accordion Item, Accordion Heading, 
 * Material Design icons - Apache License 2.0 (assets/built/images/LICENSE)
 
 == Changelog ==
+
+= 2.3.2 =
+
+- Bundle SVG sanitizer 1.1.1 for new SVG uploads.
+- Validate custom horizontal scroller icon URLs and use the built-in icon when validation fails.
+- Build the block editor extensions with the production JSX runtime.
 
 = 2.1.0 - 2025-09-20 =
 
