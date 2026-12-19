@@ -1,3 +1,4 @@
+import { beforeEach, expect, test, vi } from 'vitest';
 import { createComponentLoader } from '../component-loader';
 
 const css = {
@@ -83,7 +84,7 @@ test('supports old responses and already-enqueued optimized handles', async () =
 });
 
 test('scopes init, skips detached nodes, and reinitializes after teardown', () => {
-	window.FlexlineSlider = { init: jest.fn(), teardown: jest.fn() };
+	window.FlexlineSlider = { init: vi.fn(), teardown: vi.fn() };
 	const root = document.createElement('div');
 	root.innerHTML = '<div class="is-style-slider"></div>';
 	loader.init(root);

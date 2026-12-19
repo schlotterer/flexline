@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import { createModalMediaContent, getModalMediaUrl } from '../modal-media';
 
 describe('modal URL boundary', () => {
