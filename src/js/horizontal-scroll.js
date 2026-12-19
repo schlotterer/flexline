@@ -1,5 +1,7 @@
 // Horizontal Scroll block behaviour - front-end + block-editor compatible
 
+import { getHttpMediaUrl } from './media-url';
+
 function isBlockEditor() {
 	return (
 		typeof wp !== 'undefined' &&
@@ -497,11 +499,13 @@ function setButtonIcon(button, iconUrl, fallbackSvg, iconLabel, iconHeightPx) {
 	}
 	const clampedIconHeight = applyButtonSize(button, iconHeightPx);
 
-	button.innerHTML = '';
-	if (iconUrl) {
-		const img = getOwnerDocument(button).createElement('img');
+	const doc = getOwnerDocument(button);
+	const url = getHttpMediaUrl(iconUrl, doc.baseURI);
+	button.replaceChildren();
+	if (url) {
+		const img = doc.createElement('img');
 		img.className = 'horizontal-scroller-custom-icon';
-		img.src = iconUrl;
+		img.src = url.href;
 		img.alt = iconLabel;
 		img.style.width = `${clampedIconHeight}px`;
 		img.style.height = `${clampedIconHeight}px`;

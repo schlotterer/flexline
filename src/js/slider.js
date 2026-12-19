@@ -1270,7 +1270,7 @@ import { __, sprintf } from '@wordpress/i18n';
 					attributeOldValue: true,
 				});
 				return true;
-			} catch (error) {
+			} catch {
 				return false;
 			}
 		};

@@ -194,8 +194,8 @@ const RelatedPostsPanel = (props) => {
 /**
  * Add Related Posts panel to Query Loop block
  *
- * @param {Function} BlockEdit Original BlockEdit component
- * @param {Object}   props     Block props
+ * @param {import('react').ComponentType} BlockEdit Original BlockEdit component
+ * @param {Object}                        props     Block props
  * @return {Object} JSX element
  */
 export const controls = (BlockEdit, props) => {

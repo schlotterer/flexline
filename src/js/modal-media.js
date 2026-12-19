@@ -1,22 +1,6 @@
-/**
- * Validate at the point of use, including URLs from legacy saved data attributes.
- * DOM construction alone does not make script-scheme iframe URLs safe.
- *
- * @param {string} value Media URL.
- * @return {URL|null} Parsed HTTP(S) URL, or null for an unsafe/empty value.
- */
-export function getModalMediaUrl(value) {
-	if (typeof value !== 'string' || !value.trim()) {
-		return null;
-	}
+import { getHttpMediaUrl } from './media-url';
 
-	try {
-		const url = new URL(value, document.baseURI);
-		return ['http:', 'https:'].includes(url.protocol) ? url : null;
-	} catch (error) {
-		return null;
-	}
-}
+export { getHttpMediaUrl as getModalMediaUrl };
 
 function getVideoEmbedUrl(url) {
 	const hostname = url.hostname.toLowerCase();
@@ -47,7 +31,7 @@ function getVideoEmbedUrl(url) {
  * @return {HTMLElement|null} Media content, or null when the URL is rejected.
  */
 export function createModalMediaContent(value) {
-	const url = getModalMediaUrl(value);
+	const url = getHttpMediaUrl(value);
 	if (!url) {
 		return null;
 	}

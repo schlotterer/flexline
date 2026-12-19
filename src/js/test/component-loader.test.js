@@ -1,4 +1,3 @@
-/* eslint-env jest */
 import { createComponentLoader } from '../component-loader';
 
 const css = {
