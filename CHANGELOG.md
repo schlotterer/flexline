@@ -38,6 +38,11 @@
   noise in the Laravel Mix build until the broader SCSS module migration is
   scheduled.
 
+## 2.3.3 — 2026-12-19
+
+- Upgrade postcss-loader to 8.2.2 and cssnano to 10.1.1. Keep webpack at 5.113.0 and preserve the existing CSS and JavaScript asset paths.
+- Disable cssnano rule merging to preserve the cascade across independently compiled stylesheets. The production build checks selector and declaration order against the freshly built full stylesheet.
+
 ## 2.3.2 — 2026-12-19
 
 - Upgrade the bundled SVG upload sanitizer from 0.22.0 to 1.1.1. Existing Media Library files remain as stored.

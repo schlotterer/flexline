@@ -89,9 +89,9 @@
     "dependencies": "FlexLine parent compatibility must be checked against relevant child themes.",
     "recovery": "Reinstall retained prior supported ZIP against updated data; test upgrade and recovery before acceptance. Irreversible migrations require a separately documented tested recovery path.",
     "tested_stack_versions": {
-      "flexline": "2.3.2"
+      "flexline": "2.3.3"
     },
     "recovery_readiness": "filesystem-rollback-verified",
-    "recovery_limits": "The 2.3.2 candidate and published v2.3.1 rollback ZIP were installed and verified against their file receipts in isolation. This patch requires no database migration. Capture a per-site recovery point and verify the active child theme, editor and Canary Health before broader rollout."
+    "recovery_limits": "Restore the published v2.3.2 ZIP to roll back the compiled stylesheets. Preserve site content and settings when replacing the theme directory. This patch requires no database migration. Capture a per-site recovery point and verify the active child theme, editor and Canary Health before broader rollout."
   }
 }

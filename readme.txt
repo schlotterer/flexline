@@ -3,7 +3,7 @@ Contributors: joelschlotterer
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.3.2
+Stable tag: 2.3.3
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -47,6 +47,10 @@ WordPress 6.9 introduces the core Accordion, Accordion Item, Accordion Heading, 
 * Material Design icons - Apache License 2.0 (assets/built/images/LICENSE)
 
 == Changelog ==
+
+= 2.3.3 =
+
+- Update the CSS build tools and preserve rule order across the full and split stylesheets so components keep their existing appearance.
 
 = 2.3.2 =
 
