@@ -9,7 +9,7 @@ updates:
   - package-ecosystem: "npm"
     directory: "/" # Location of package.json
     schedule:
-      interval: "weekly" # How often to check for updates
+      interval: "daily" # How often to check for updates
     target-branch: "dependabot-releases" # Target branch for PRs
     open-pull-requests-limit: 10
 
@@ -17,6 +17,6 @@ updates:
   - package-ecosystem: "composer"
     directory: "/" # Location of composer.json
     schedule:
-      interval: "weekly" # How often to check for updates
+      interval: "daily" # How often to check for updates
     target-branch: "dependabot-releases" # Target branch for PRs
     open-pull-requests-limit: 10
