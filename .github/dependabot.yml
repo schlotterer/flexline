@@ -12,6 +12,11 @@ updates:
       interval: "daily" # How often to check for updates
     target-branch: "dependabot-releases" # Target branch for PRs
     open-pull-requests-limit: 10
+    groups:
+      react-runtime:
+        patterns:
+          - "react"
+          - "react-dom"
 
   # Configuration for Composer
   - package-ecosystem: "composer"

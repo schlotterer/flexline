@@ -7,6 +7,7 @@ const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
 
 let extendBlockEdit;
+let renderedWithHostElement = false;
 const wp = {
 	blocks: { registerBlockVariation() {} },
 	hooks: {
@@ -20,11 +21,19 @@ const wp = {
 		},
 	},
 	compose: { createHigherOrderComponent: (callback) => callback },
-	element: React,
+	element: {
+		...React,
+		createElement(type, ...args) {
+			if (type === OriginalBlockEdit) {
+				renderedWithHostElement = true;
+			}
+			return React.createElement(type, ...args);
+		},
+	},
 	i18n: { __: (text) => text },
 	richText: { registerFormatType() {} },
 	blockEditor: { InspectorControls: () => null },
-	components: {},
+	components: { PanelBody: () => null, ToggleControl: () => null },
 	data: {},
 };
 const bundle = path.resolve(
@@ -37,9 +46,10 @@ vm.runInNewContext(fs.readFileSync(bundle, 'utf8'), {
 	window: { wp },
 	document: {},
 });
-const BlockEdit = extendBlockEdit(() =>
-	React.createElement('p', null, 'Editor ready')
-);
+function OriginalBlockEdit() {
+	return React.createElement('p', null, 'Editor ready');
+}
+const BlockEdit = extendBlockEdit(OriginalBlockEdit);
 const output = renderToStaticMarkup(
 	React.createElement(BlockEdit, {
 		name: 'core/paragraph',
@@ -48,3 +58,4 @@ const output = renderToStaticMarkup(
 	})
 );
 assert.equal(output, '<p>Editor ready</p>');
+assert.ok(renderedWithHostElement, 'Editor JSX must use the WordPress runtime');

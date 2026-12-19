@@ -61,7 +61,7 @@ Then you can follow these instructions:
 ### Tests and linting
 
 Run `npm run test:js` for the Vitest suites and the compiled editor render check.
-Run `composer test` for PHPUnit. The package workflow runs these checks, lints
+Run `composer test` for PHPUnit 11 on PHP 8.2. The package workflow runs these checks, lints
 JavaScript and SCSS, and builds the runtime ZIP. Its npm dependencies are
 development tools. The ZIP includes the compiled assets and the PHP SVG sanitizer.
 
@@ -333,6 +333,7 @@ WordPress 6.9 ships a native accordion/accordion-item/heading/panel family. Flex
 ## Dependency branch maintenance
 
 Dependabot checks npm and Composer every weekday and targets `dependabot-releases` for version-update PRs.
+React and React DOM are grouped so their versions advance together.
 Keep this branch current with `main`, then integrate dependency updates and
 verify a clean install, lint, and `npm run build` before proposing a merge back.
 GitHub security-update PRs use the default branch regardless of `target-branch`;
@@ -341,7 +342,8 @@ security alerts remain open until their fixes reach that branch. See the
 
 The theme builds with webpack directly. The production and development builds
 use `webpack.config.js` and write to `assets/built/`. SCSS URLs stay relative
-to the generated stylesheets. WordPress supplies the external editor APIs at runtime.
+to the generated stylesheets. Editor JSX calls `wp.element.createElement` and uses `wp.element.Fragment` so
+the installed WordPress version supplies the React runtime.
 
 Use `nvm install` and `nvm use` to select the LTS release specified in `.nvmrc`. `npm run production` runs
 source auto-fix commands; use `npm run build` when verifying generated assets

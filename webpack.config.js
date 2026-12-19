@@ -76,7 +76,7 @@ module.exports = (env, { mode }) => ({
 				use: {
 					loader: 'babel-loader',
 					options: {
-						// Match Babel’s JSX transform to the React runtime webpack bundles.
+						// Use the webpack mode for Babel in both local and release builds.
 						envName: mode,
 						presets: [
 							[
