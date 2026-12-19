@@ -41,7 +41,7 @@
     "@wordpress/i18n": "^7.4.1",
     "@wordpress/private-apis": "^3.4.1",
     "@wordpress/scripts": "^31.2.0",
-    "@wordpress/stylelint-config": "^23.29.0",
+    "@wordpress/stylelint-config": "^27.3.0",
     "autoprefixer": "^10.4.23",
     "cross-env": "^10.1.0",
     "eslint-plugin-import": "^2.32.0",
