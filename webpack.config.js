@@ -7,6 +7,9 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const RemoveEmptyScriptsPlugin = require('webpack-remove-empty-scripts');
 const { WebpackManifestPlugin } = require('webpack-manifest-plugin');
 
+// Keep rule order identical in the full stylesheet and the independently built components.
+const minifyOptions = { options: { merge: { rules: false } } };
+
 const scripts = [
 	'blocks/block-extensions',
 	'modal',
@@ -102,7 +105,7 @@ module.exports = (env, { mode }) => ({
 								plugins: [
 									autoprefixer({ grid: true }),
 									...(mode === 'production'
-										? [cssnano()]
+										? [cssnano(minifyOptions)]
 										: []),
 								],
 							},

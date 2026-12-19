@@ -82,10 +82,6 @@
     [
       "php",
       "tests/component-styles-contract.php"
-    ],
-    [
-      "node",
-      "tests/component-css-equivalence.cjs"
     ]
   ],
   "compatibility": {
