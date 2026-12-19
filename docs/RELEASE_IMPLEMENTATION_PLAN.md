@@ -21,6 +21,13 @@ and 328. See the [live alert list](https://github.com/schlotterer/flexline/secur
 The retained v2.3.1 recovery ZIP and receipt passed `shasum -a 256 -c SHA256SUMS`
 and the repository package verifier. Its ZIP SHA-256 matches the published
 asset: `bd893241f66c38da0bcb6e87dbae893434801129b82bb92cff82914288f9a40a`.
+On preparation commit `9a37c465`, all 48 release-tool tests passed. The
+production build on Node 26.15.1 passed the package verifier and checksum checks.
+In a temporary installation, the published 2.3.1 ZIP, the 2.3.2 candidate, and
+the restored 2.3.1 ZIP matched every file in their respective receipts (345,
+348, and 345 files). The candidate bundled only the SVG sanitizer as a Composer
+dependency. Site data outside the temporary theme directory stayed intact.
+
 To roll back, replace the theme directory with the verified v2.3.1 package and
 preserve site data. This restores the older SVG sanitizer and scroller handling.
 Per-site recovery points and hosted Canary Health, editor, and visual checks
